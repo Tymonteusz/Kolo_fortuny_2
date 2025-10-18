@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koło Fortuny dla Mariusza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        #intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            color: black;
+        }
+        
+        #intro h1 {
+            font-size: clamp(1.5rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        #intro p {
+            font-size: clamp(0.9rem, 3vw, 1.5rem);
+            line-height: 1.4;
+            max-width: 600px;
+        }
+        
+        #twoSections {
+            display: none;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 1fr;
+            height: 100vh;
+            gap: 1px;
+            background: white;
+        }
+        
+        /* Desktop version */
+        @media (min-width: 768px) and (orientation: landscape) {
+            #twoSections {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr;
+                gap: 1px;
+            }
+        }
+        
+        .word-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .word-section.black-bg {
+            background: black;
+            color: white;
+        }
+        
+        .word-section.white-bg {
+            background: white;
+            color: black;
+        }
+        
+        .word {
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 767px) {
+            .word-section {
+                padding: 3px;
+            }
+            
+            .word {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="intro">
+        <p>Przykładowy tekst intro</p>
+    </div>
+    
+    <div id="twoSections">
+        <div class="word-section black-bg">
+            <div id="word1" class="word"></div>
+        </div>
+        <div class="word-section white-bg">
+            <div id="word2" class="word"></div>
+        </div>
+    </div>
+    
+    <script src="advanced.js"></script>
+</body>
+</html>
